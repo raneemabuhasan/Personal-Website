@@ -24,7 +24,6 @@ const showcaseProjects = [
 function SyncLinks({ links }) {
   const [media, setMedia] = useState(null)
   const sources = [
-    { key: 'code', label: 'View Code', icon: <span className="sync-source__github" aria-hidden="true" /> },
     { key: 'award', label: 'View Award', icon: <HugeiconsIcon icon={StarAward01Icon} size={22} aria-hidden="true" /> },
     { key: 'slides', label: 'View Slides', icon: <HugeiconsIcon icon={ComputerVideoIcon} size={22} aria-hidden="true" /> },
   ]
@@ -32,7 +31,7 @@ function SyncLinks({ links }) {
     {sources.map(({ key, label, icon }) => links[key]
       ? <a key={key} href={links[key]} target="_blank" rel="noreferrer"
           onClick={event => {
-            if (key !== 'code') { event.preventDefault(); setMedia({ key, label: key === 'slides' ? 'Sync — Presentation' : 'Sync — Award', src: links[key] }) }
+            event.preventDefault(); setMedia({ key, label: key === 'slides' ? 'Sync — Presentation' : 'Sync — Award', src: links[key] })
           }}>{icon}{label}</a>
       : <button key={key} type="button" disabled title={`${label}: source not yet added`}>{icon}{label}</button>)}
   </div>
@@ -57,7 +56,7 @@ const items = showcaseProjects.map((project) => ({
       <p className="showcase-project__details"><ProjectDetails project={project} /></p>
       {project.id === 'sync' ? <SyncLinks links={project.links} /> : (project.links.demo || project.links.code) && (
         <div className="showcase-project__links sync-sources" style={{ '--github-logo': `url("${githubLogo}")` }}>
-          {project.links.demo && <a href={project.links.demo} target="_blank" rel="noreferrer">View demo <span aria-hidden="true">↗</span></a>}
+          {project.links.demo && <a href={project.links.demo} target="_blank" rel="noreferrer">View demo <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M10 7H17V14M17 7L7 17" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg></a>}
           {project.links.code && <a href={project.links.code} target="_blank" rel="noreferrer"><span className="sync-source__github" aria-hidden="true" />View Code</a>}
         </div>
       )}
